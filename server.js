@@ -44,22 +44,34 @@ app.get("/", (req, res) => {
 
 // Seed default admin if none exists
 const seedAdmin = async () => {
-  const existing = await Admin.findOne({ username: process.env.ADMIN_USERNAME });
-  if (!existing) {
-    await Admin.create({
-      username: process.env.ADMIN_USERNAME,
-      password: process.env.ADMIN_PASSWORD,
-    });
-    console.log("Default admin account created");
+  try {
+    if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD) {
+      console.warn("⚠️ Warning: ADMIN_USERNAME or ADMIN_PASSWORD is not set in environment variables. Skipping default admin creation.");
+      return;
+    }
+    const existing = await Admin.findOne({ username: process.env.ADMIN_USERNAME });
+    if (!existing) {
+      await Admin.create({
+        username: process.env.ADMIN_USERNAME,
+        password: process.env.ADMIN_PASSWORD,
+      });
+      console.log("✅ Default admin account created successfully");
+    }
+  } catch (err) {
+    console.error("❌ Failed to seed default admin:", err.message);
   }
 };
 
 connectDB().then(() => {
-  seedAdmin();
-  // Start the server (Required for Render and other long-running platforms)
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+  seedAdmin().then(() => {
+    // Start the server (Required for Render and other long-running platforms)
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running on port ${PORT}`);
+    });
   });
+}).catch(err => {
+  console.error("❌ Server startup failed:", err);
+  process.exit(1);
 });
 
 
