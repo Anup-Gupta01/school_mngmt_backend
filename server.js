@@ -62,5 +62,4 @@ connectDB().then(() => {
   });
 });
 
-// Export the app for Vercel serverless
-module.exports = app;
+
