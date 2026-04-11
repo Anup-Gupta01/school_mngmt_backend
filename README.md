@@ -1,3 +1,10 @@
+
+# Important (Demo Login Credentials)
+To explore the application and understand how it works, use the following admin credentials:
+
+## Username: admin
+
+## Password: admin123
 # School Management System - Backend API
 
 This is the backend service for the School Management System. It provides a RESTful API built with Node.js, Express, and MongoDB, secured using JSON Web Tokens (JWT).
