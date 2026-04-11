@@ -56,12 +56,10 @@ const seedAdmin = async () => {
 
 connectDB().then(() => {
   seedAdmin();
-  // Only bind to a port locally — Vercel handles this in serverless mode
-  if (process.env.NODE_ENV !== "production") {
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  }
+  // Start the server (Required for Render and other long-running platforms)
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 });
 
 // Export the app for Vercel serverless
